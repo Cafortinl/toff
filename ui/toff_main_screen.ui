@@ -7,10 +7,13 @@
         <child>
             <object class="GtkBox" id="content_box">
                 <property name="orientation">vertical</property>
-                <property name="spacing">2</property>
+                <property name="spacing">5</property>
+                <property name="margin-top">10</property>
+
                 <child>
                     <object class="GtkStackSwitcher" id="view_switcher">
                         <property name="stack">view_stack</property>
+                        <property name="halign">center</property>
                     </object>
                 </child>
                 <child>

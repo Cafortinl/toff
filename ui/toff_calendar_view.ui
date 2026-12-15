@@ -2,7 +2,12 @@
 <interface>
     <template class="ToffCalendarView" parent="GtkBox">
         <property name="orientation">vertical</property>
-        <property name="spacing">2</property>
+        <property name="spacing">10</property>
+        <property name="margin-top">10</property>
+        <property name="margin-bottom">10</property>
+        <property name="margin-start">10</property>
+        <property name="margin-end">10</property>
+
         <child>
             <!-- Calendar Controls -->
             <object class="GtkBox">
@@ -10,7 +15,7 @@
                 <property name="spacing">2</property>
                 <property name="hexpand">true</property>
                 <property name="halign">end</property>
-        
+
                 <!-- Month Chooser -->
                 <child>
                     <object class="GtkDropDown" id="month_selector">

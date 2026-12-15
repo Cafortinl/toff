@@ -544,6 +544,87 @@ query_result* sqlite_dba_fetch_items(
     return results;
 }
 
+query_result* sqlite_dba_fetch_items_with_pagination(
+    sqlite_database_administrator* dba,
+    const char* table_name,
+    const table_field_node* fields,
+    const size_t fields_length,
+    const query_filter_node* filters,
+    size_t page,
+    size_t page_size
+) {
+    if (!dba) {
+        fprintf(stderr, "sqlite_dba_fetch_items_with_pagination - Error: no valid sqlite_database_administrator struct was provided.\n");
+        return NULL;
+    }
+
+    if (!dba->database) {
+        fprintf(stderr, "sqlite_dba_fetch_items_with_pagination - Error: no valid database connection.\n");
+        return NULL;
+    }
+
+    if (!table_name) {
+        fprintf(stderr, "sqlite_dba_fetch_items_with_pagination - Error: no table name was given.\n");
+        return NULL;
+    }
+
+    char *columns, *where_clauses, *query;
+    sqlite3_str *query_builder = sqlite3_str_new(dba->database);
+    sqlite3_str *columns_builder = sqlite3_str_new(dba->database);
+
+    for (size_t i = 0; i < fields_length; ++i) {
+        sqlite3_str_appendf(
+            columns_builder,
+            "%s%s",
+            sqlite3_str_length(columns_builder) == 0 ? "" : ", ",
+            fields[i].column_name
+        );
+    }
+
+    columns = sqlite3_str_length(columns_builder) > 0 ? sqlite3_str_finish(columns_builder) : (char*) "*";
+
+    if (filters) {
+        where_clauses = sqlite_dba_query_filter_to_str(dba, filters);
+        sqlite3_str_appendf(
+            query_builder,
+            "SELECT ROW_NUMBER() OVER (ORDER BY NULL) as row_id, %s FROM %s WHERE %s LIMIT %zu OFFSET %zu;",
+            columns,
+            table_name,
+            where_clauses,
+            page_size,
+            page_size * page
+        );
+        sqlite3_free(where_clauses);
+    } else {
+        sqlite3_str_appendf(
+            query_builder,
+            "SELECT ROW_NUMBER() OVER (ORDER BY NULL) as row_id, %s FROM %s LIMIT %zu OFFSET %zu;",
+            columns,
+            table_name,
+            page_size,
+            page_size * page
+        );
+    }
+
+    if (strcmp(columns, "*") != 0)
+        sqlite3_free(columns);
+
+    query = sqlite3_str_finish(query_builder);
+
+    bool statement_created = sqlite_dba_prepare_statement(dba, query);
+    sqlite3_free(query);
+
+    if (!statement_created)
+        return NULL;
+
+    query_result *results = sqlite_dba_execute_statement(dba);
+
+    if (!results)
+        return NULL;
+
+    return results;
+}
+
 query_result* sqlite_dba_update_item(
     sqlite_database_administrator* dba,
     const char* table_name,

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+    <template class="ToffEmployeeListView" parent="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">10</property>
+        <property name="margin-top">10</property>
+        <property name="margin-bottom">10</property>
+        <property name="margin-start">10</property>
+        <property name="margin-end">10</property>
+
+        <child>
+            <object class="GtkLabel">
+                <property name="label" translatable="yes">Employees</property>
+                <style>
+                    <class name="window-title"/>
+                </style>
+            </object>
+        </child>
+
+        <!-- List Controls -->
+        <child>
+            <object class="GtkBox">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">10</property>
+                <property name="hexpand">true</property>
+
+                <child>
+                    <object class="GtkButton" id="add_employee_button">
+                        <property name="label" translatable="yes">Add Employee</property>
+                        <property name="halign">end</property>
+                    </object>
+                </child>
+            </object>
+        </child>
+
+        <!-- Item List -->
+        <child>
+            <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">10</property>
+
+                <!-- List View -->
+                <child>
+                    <object class="GtkColumnView" id="employee_list">
+                    </object>
+                </child>
+
+                <!-- Pagination Controls -->
+                <child>
+                    <object class="GtkBox">
+                        <property name="orientation">horizontal</property>
+                        <property name="spacing">10</property>
+                    </object>
+                </child>
+            </object>
+        </child>
+
+    </template>
+</interface>

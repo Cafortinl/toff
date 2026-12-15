@@ -33,7 +33,7 @@
                         <property name="halign">center</property>
                         <property name="wrap">true</property>
                         <style>
-                            <class name="day-title"/>
+                            <class name="window-title"/>
                         </style>
                     </object>
                 </child>

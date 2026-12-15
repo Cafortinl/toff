@@ -261,6 +261,23 @@ query_result* sqlite_dba_insert_item(sqlite_database_administrator* dba, const c
 query_result* sqlite_dba_fetch_items(sqlite_database_administrator* dba, const char* table_name, const table_field_node* fields, const size_t fields_length, const query_filter_node* filters);
 
 /**
+ * Fetches paginated items from table.
+ *
+ * If a `query_result*` is returned, it needs to be freed by the `sqlite_dba_query_result_free`
+ * function in order to free its resources.
+ *
+ * @param `dba` The pointer to the `sqlite_database_administrator` struct.
+ * @param `table_name` The name of the table to modify.
+ * @param `fields` A pointer to the list of columns to be fetched. If `fields` is `NULL` the query will return all the columns in the table.
+ * @param `fields_length` The number of columns to be fetched.
+ * @param `filters` A pointer to a list of `query_filter_node` structs to filter the table.
+ * @param `page` The current page's index.
+ * @param `page_size` The amount of items to show per page.
+ * @returns a pointer to a `query_result` struct.
+ */
+query_result* sqlite_dba_fetch_items_with_pagination(sqlite_database_administrator* dba, const char* table_name, const table_field_node* fields, const size_t fields_length, const query_filter_node* filters, size_t page, size_t page_size);
+
+/**
  * Updates an item in a table.
  *
  * If a `query_result*` is returned, it needs to be freed by the `sqlite_dba_query_result_free`
